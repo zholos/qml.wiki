@@ -30,13 +30,10 @@ Required packages (`bin` class):
   - `msys-openssl` (for `sha256sum`)
   - `mingw32-gcc-fortran`
 
-Install Python for Windows (needed to build LAPACK).
-
 Run `C:\MinGW\msys\1.0\msys.bat` to start the shell.
 
 ```
 $ mount C:/MinGW /mingw
-$ export PATH=$PATH:/C/Python27
 $ cd /C/Users/.../qml
 $ ./configure --build-blas
 $ make
@@ -45,7 +42,7 @@ $ make
 
 ## With MSYS and MinGW-w64
 
-MinGW-w64 is a separate project. The compilers are for both **w32** and **w64**. Python is also bundled.
+MinGW-w64 is a separate project. The compilers are for both **w32** and **w64**.
 
 Run `mingw-get-setup.exe` from http://www.mingw.org to install MSYS.
 
@@ -63,6 +60,27 @@ Run `C:\MinGW\msys\1.0\msys.bat` to start the shell.
 $ mount C:/MinGW /mingw
 $ mount C:/Progra~1/mingw-w64/.../mingw?? /mingw-w64  # no spaces
 $ export PATH=$PATH:/mingw-w64/bin:/mingw-w64/opt/bin
+$ cd /C/Users/.../qml
+$ ./configure --build-blas
+$ make
+```
+
+
+## With MSYS2
+
+MSYS2 is an independent rewrite of MSYS. It includes MinGW-w64 compilers for both **w32** and **w64**.
+
+Follow instructions at https://msys2.github.io to install MSYS2. Choose 32-bit or 64-bit to match Windows, not q.
+
+Required packages:
+  - `tar`
+  - `make`
+  - `patch`
+  - `mingw-w64-i686-gcc-fortran` (for **w32**)
+  - `mingw-w64-x86_64-gcc-fortran` (for **w64**)
+
+```
+$ export PATH=$PATH:/mingw32/bin:/mingw64/bin
 $ cd /C/Users/.../qml
 $ ./configure --build-blas
 $ make
