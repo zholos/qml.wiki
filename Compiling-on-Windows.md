@@ -6,6 +6,7 @@ Required packages:
   - `make`
   - `patch`
   - `python`
+  - `perl` (for `--build-openblas`)
   - `curl` or `wget`
   - `mingw-gcc-fortran` or  
     `mingw64-i686-gcc-fortran` (for **w32**)
@@ -26,6 +27,7 @@ Run `mingw-get-setup.exe` from http://www.mingw.org to install MSYS and MinGW.
 Required packages (`bin` class):
   - `msys-base`
   - `msys-patch`
+  - `msys-perl` (for `--build-openblas`)
   - `msys-wget`
   - `msys-openssl` (for `sha256sum`)
   - `mingw32-gcc-fortran`
@@ -49,15 +51,15 @@ Run `mingw-get-setup.exe` from http://www.mingw.org to install MSYS.
 Required packages (`bin` class):
   - `msys-base`
   - `msys-patch`
+  - `msys-perl` (for `--build-openblas`)
   - `msys-wget`
   - `msys-openssl` (for `sha256sum`)
 
-Run `mingw-w64-install.exe` from http://mingw-w64.sourceforge.net to install MinGW-w64. Choose the appropriate architecture.
+Run `mingw-w64-install.exe` from http://mingw-w64.sourceforge.net under "Mingw-builds" to install MinGW-w64. Choose 32-bit or 64-bit to match q. Choose "win32" threads to avoid a runtime depencency on `libwinpthread-1.dll`.
 
 Run `C:\MinGW\msys\1.0\msys.bat` to start the shell.
 
 ```
-$ mount C:/MinGW /mingw
 $ mount C:/Progra~1/mingw-w64/.../mingw?? /mingw-w64  # no spaces
 $ export PATH=$PATH:/mingw-w64/bin:/mingw-w64/opt/bin
 $ cd /C/Users/.../qml
@@ -85,3 +87,22 @@ $ cd /C/Users/.../qml
 $ ./configure --build-blas
 $ make
 ```
+
+
+## DLL dependencies
+
+Although the qml build system tries to avoid this, sometimes `qml.dll` gets built with runtime dependencies on DLLs from the build environment (i.e. Cygwin or MinGW DLLs).
+
+DLL dependencies can be listed with:
+
+```
+$ objdump -p qml.dll | grep 'DLL Name'
+        DLL Name: q.exe
+        DLL Name: KERNEL32.dll
+        DLL Name: msvcrt.dll
+        DLL Name: USER32.dll
+```
+
+If this lists anything other than `q.exe` and Windows system DLLs as shown above, the locations of those DLLs must be added to the Windows PATH.
+
+In particular, binaries built with MinGW-w64 with "posix" threads (the default) depend on `libwinpthread-1.dll`. To avoid this, use MinGW-w64 with "win32" threads, as described under **With MSYS and MinGW-w64**.
